@@ -1,0 +1,507 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}</style></head><body>
+<title>Het Spookhuis — Kies de Juiste Deur</title>
+<style>
+  :root{
+    --bg:#130d15;
+    --bg2:#1e1620;
+    --panel:#241a26;
+    --border:#3a2632;
+    --ink:#ece4d8;
+    --ink-dim:#a8998c;
+    --accent:#9c2b3a;
+    --accent-hi:#c33d4e;
+    --gold:#cf9f4f;
+    --clue:#5d7f8a;
+    --clue-bg:rgba(93,127,138,0.12);
+  }
+  @media (prefers-color-scheme: light){
+    :root{
+      --bg:#ece2d0;
+      --bg2:#f5ecdd;
+      --panel:#f8f1e4;
+      --border:#c8b89a;
+      --ink:#2a1c16;
+      --ink-dim:#6b5646;
+      --accent:#7a2230;
+      --accent-hi:#932a3b;
+      --gold:#a8781f;
+      --clue:#3f6672;
+      --clue-bg:rgba(63,102,114,0.10);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#130d15; --bg2:#1e1620; --panel:#241a26; --border:#3a2632;
+    --ink:#ece4d8; --ink-dim:#a8998c; --accent:#9c2b3a; --accent-hi:#c33d4e;
+    --gold:#cf9f4f; --clue:#5d7f8a; --clue-bg:rgba(93,127,138,0.12);
+  }
+  :root[data-theme="light"]{
+    --bg:#ece2d0; --bg2:#f5ecdd; --panel:#f8f1e4; --border:#c8b89a;
+    --ink:#2a1c16; --ink-dim:#6b5646; --accent:#7a2230; --accent-hi:#932a3b;
+    --gold:#a8781f; --clue:#3f6672; --clue-bg:rgba(63,102,114,0.10);
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    min-height:100%;
+    background:
+      radial-gradient(ellipse 900px 600px at 50% -10%, var(--bg2) 0%, var(--bg) 65%),
+      var(--bg);
+    color:var(--ink);
+    font-family:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+    display:flex;
+    justify-content:center;
+    padding:clamp(20px,4vw,56px) 16px 64px;
+  }
+
+  .stage{
+    width:100%;
+    max-width:640px;
+  }
+
+  .brandrow{
+    text-align:center;
+    margin-bottom:22px;
+  }
+  .brandrow h1{
+    font-size:clamp(1.6rem,4vw,2.2rem);
+    letter-spacing:0.04em;
+    font-variant:small-caps;
+    margin:0 0 6px;
+    text-wrap:balance;
+    color:var(--ink);
+  }
+  .brandrow .tag{
+    font-family:ui-monospace,"Cascadia Code","SFMono-Regular",Menlo,monospace;
+    font-size:0.72rem;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--ink-dim);
+  }
+
+  .candles{
+    display:flex;
+    justify-content:center;
+    gap:14px;
+    margin:18px 0 26px;
+    font-size:1.3rem;
+    filter:grayscale(1) opacity(0.35);
+  }
+  .candles span.lit{
+    filter:none;
+    text-shadow:0 0 10px var(--gold);
+  }
+  @media (prefers-reduced-motion: no-preference){
+    .candles span.lit{ animation:flicker 2.6s ease-in-out infinite; }
+  }
+  @keyframes flicker{
+    0%,100%{ opacity:1; }
+    45%{ opacity:0.82; }
+    50%{ opacity:1; }
+    78%{ opacity:0.88; }
+  }
+
+  .card{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:6px;
+    padding:clamp(20px,4vw,36px);
+    box-shadow:0 30px 60px -30px rgba(0,0,0,0.6);
+  }
+
+  .roomlabel{
+    font-family:ui-monospace,"Cascadia Code","SFMono-Regular",Menlo,monospace;
+    font-size:0.7rem;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--accent-hi);
+    margin:0 0 8px;
+  }
+
+  .card h2{
+    font-size:clamp(1.3rem,3.4vw,1.65rem);
+    margin:0 0 16px;
+    text-wrap:balance;
+    line-height:1.25;
+  }
+
+  .story{
+    font-size:1.05rem;
+    line-height:1.72;
+    color:var(--ink);
+    max-width:65ch;
+  }
+  .story p{ margin:0 0 14px; }
+
+  .clue{
+    border-left:3px solid var(--clue);
+    background:var(--clue-bg);
+    padding:12px 16px;
+    margin:18px 0 6px;
+    border-radius:0 4px 4px 0;
+  }
+  .clue .clue-label{
+    font-family:ui-monospace,"Cascadia Code","SFMono-Regular",Menlo,monospace;
+    font-size:0.68rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--clue);
+    display:block;
+    margin-bottom:4px;
+  }
+  .clue p{ margin:0; font-size:0.96rem; color:var(--ink); }
+
+  .doors{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:16px;
+    margin-top:26px;
+  }
+  @media (max-width:520px){
+    .doors{ grid-template-columns:1fr; }
+  }
+
+  .door{
+    font-family:inherit;
+    cursor:pointer;
+    background:var(--bg2);
+    border:1px solid var(--border);
+    border-radius:60px 60px 6px 6px;
+    padding:26px 16px 20px;
+    color:var(--ink);
+    text-align:center;
+    transition:transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+  }
+  .door:hover{
+    transform:translateY(-3px);
+    border-color:var(--accent);
+    background:color-mix(in srgb, var(--bg2) 80%, var(--accent) 20%);
+  }
+  .door:focus-visible{
+    outline:2px solid var(--gold);
+    outline-offset:3px;
+  }
+  .door .icon{
+    display:block;
+    font-size:2.1rem;
+    margin-bottom:10px;
+  }
+  .door .label{
+    display:block;
+    font-weight:700;
+    font-size:1.02rem;
+  }
+
+  .outcome{
+    margin-top:10px;
+  }
+  .outcome .verdict{
+    font-family:ui-monospace,"Cascadia Code","SFMono-Regular",Menlo,monospace;
+    font-size:0.72rem;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    margin-bottom:10px;
+  }
+  .verdict.safe{ color:var(--gold); }
+  .verdict.dead{ color:var(--accent-hi); }
+
+  .outcome p{ font-size:1.02rem; line-height:1.7; margin:0 0 14px; max-width:65ch; }
+
+  .fact{
+    border-left:3px solid var(--gold);
+    background:rgba(207,159,79,0.10);
+    padding:12px 16px;
+    border-radius:0 4px 4px 0;
+    margin:16px 0 22px;
+  }
+  .fact .fact-label{
+    font-family:ui-monospace,"Cascadia Code","SFMono-Regular",Menlo,monospace;
+    font-size:0.68rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--gold);
+    display:block;
+    margin-bottom:4px;
+  }
+  .fact p{ margin:0; font-size:0.94rem; }
+
+  .btnrow{ display:flex; gap:12px; flex-wrap:wrap; margin-top:8px; }
+
+  button.action{
+    font-family:inherit;
+    font-size:0.95rem;
+    font-weight:700;
+    cursor:pointer;
+    padding:12px 22px;
+    border-radius:4px;
+    border:1px solid var(--accent);
+    background:var(--accent);
+    color:#f4e9df;
+    transition:background 0.15s ease, transform 0.1s ease;
+  }
+  button.action:hover{ background:var(--accent-hi); border-color:var(--accent-hi); transform:translateY(-1px); }
+  button.action:focus-visible{ outline:2px solid var(--gold); outline-offset:3px; }
+
+  button.ghost{
+    background:transparent;
+    border:1px solid var(--border);
+    color:var(--ink-dim);
+  }
+  button.ghost:hover{ border-color:var(--ink-dim); color:var(--ink); background:transparent; }
+
+  .footer-note{
+    text-align:center;
+    margin-top:20px;
+    font-size:0.78rem;
+    color:var(--ink-dim);
+  }
+
+  .fade{ animation:fadein 0.35s ease; }
+  @media (prefers-reduced-motion: reduce){ .fade{ animation:none; } }
+  @keyframes fadein{ from{ opacity:0; transform:translateY(4px); } to{ opacity:1; transform:translateY(0); } }
+</style>
+
+<div class="stage">
+  <div class="brandrow">
+    <h1>Het Huis Van De Kok</h1>
+    <div class="tag">een ontsnappingsverhaal — kies goed, of kies je laatste deur</div>
+  </div>
+
+  <div class="candles" id="candles"></div>
+
+  <div class="card fade" id="card"></div>
+
+  <div class="footer-note">Elke kamer geeft een aanwijzing. Lees goed — de juiste deur zit verstopt in het verhaal.</div>
+</div>
+
+<script>
+(function(){
+  var rooms = [
+    {
+      title: "De Keuken",
+      story: [
+        "Je wordt wakker op een koude tegelvloer. Boven een fornuis staat een kok in een grote pan te roeren — knoflooksoep, mompelt hij, gemaakt van 'de vorige gast'. Aan het plafond hangen tientallen tenen knoflook te drogen.",
+        "Naast de snijplank ligt een zilveren kruisje. 'Dat spul houdt IETS buiten,' gromt de kok, terwijl hij naar de geur in de lucht wijst. Hij veegt zijn handen af en duwt je richting twee deuren."
+      ],
+      clueLabel: "Wat je opvalt",
+      clue: "De hele kamer stinkt naar knoflook — je kleren, je haar, je adem. Er hangt een kruisje. De kok zegt dat het 'iets' buiten houdt.",
+      doors: [
+        {
+          icon: "🧛",
+          label: "Deur naar de vampier",
+          correct: true,
+          result: "Zodra de deur opengaat sist de vampier en deinst terug. De knoflooklucht die in je kleren zit, houdt hem op afstand — hij durft niet dichterbij te komen. Je glipt langs hem heen.",
+          fact: "Knoflook (en zilver/kruisen) zijn in de folklore klassieke vampierafweer. Omdat je urenlang in een keuken vol knoflook stond, ben jij letterlijk onaantrekkelijk voor hem."
+        },
+        {
+          icon: "🦈",
+          label: "Deur naar het haaienbad",
+          correct: false,
+          result: "De deur zwaait open boven een bad vol water — en vinnen. Er is geen knoflook, kruis of truc die daar tegenop kan. Je zet een stap en het is voorbij.",
+          fact: null
+        }
+      ]
+    },
+    {
+      title: "De Wijnkelder",
+      story: [
+        "Achter de knoflookdeur ligt een stoffige wijnkelder. Op een tafel liggen zilveren kandelaars en een opengeslagen agenda: 'Vanavond: Volle Maan' staat er onderstreept in rode inkt.",
+        "Ergens verderop klinkt geklauw op steen. Er zijn twee deuren: een zware houten deur waarachter iets ademt, en een deur bedekt met een dikke laag ijs."
+      ],
+      clueLabel: "Wat je opvalt",
+      clue: "Zilveren voorwerpen liggen overal binnen handbereik. De agenda meldt uitdrukkelijk dat het vanavond volle maan is.",
+      doors: [
+        {
+          icon: "🐺",
+          label: "Deur naar de weerwolf",
+          correct: true,
+          result: "Je grijpt een zilveren kandelaar van tafel net op tijd. Eén tik met het zilver en de weerwolf jankt van pijn en maakt plaats. Volle maan of niet — zilver wint.",
+          fact: "In vrijwel elke weerwolflegende is zilver de enige stof die een weerwolf écht kan verwonden. Een 'toevallig' zilveren wapen binnen handbereik is nooit toeval."
+        },
+        {
+          icon: "🥶",
+          label: "Deur naar het bevroren ravijn",
+          correct: false,
+          result: "Achter de deur gaapt een ijskoude afgrond zonder bodem, met een storm die je meteen van de rand blaast. Geen kandelaar ter wereld had dit kunnen voorkomen.",
+          fact: null
+        }
+      ]
+    },
+    {
+      title: "De Spiegelzaal",
+      story: [
+        "Na de kelder kom je in een zaal vol gebarsten spiegels. Aan de muur hangt een groot, opgepoetst schild naast een schilderij van een held die 'nooit rechtstreeks keek'.",
+        "Vanachter een van de deuren klinkt een droog geschuifel, alsof honderd kleine slangetjes over de vloer glijden."
+      ],
+      clueLabel: "Wat je opvalt",
+      clue: "Het schild is spiegelglad gepoetst. Op het schilderij kijkt de held nooit rechtstreeks naar zijn tegenstander — hij gebruikt zijn schild als spiegel.",
+      doors: [
+        {
+          icon: "🐍",
+          label: "Deur naar Medusa",
+          correct: true,
+          result: "Je grijpt het gepoetste schild en houdt het voor je terwijl je binnenstapt. Medusa's blik weerkaatst in het schild — en verstart haarzelf. Jij loopt er ongedeerd voorbij.",
+          fact: "In de Griekse mythologie versloeg Perseus Medusa juist door nooit rechtstreeks naar haar te kijken, maar via de weerspiegeling in zijn gepolijste schild."
+        },
+        {
+          icon: "🧱",
+          label: "Deur naar de smalle gang",
+          correct: false,
+          result: "De muren aan weerszijden beginnen meteen naar elkaar toe te schuiven. Er is geen schild dat steen kan tegenhouden.",
+          fact: null
+        }
+      ]
+    },
+    {
+      title: "De Kapel",
+      story: [
+        "De volgende ruimte is een vervallen kapel. Op de vloer ligt een cirkel van grof zout, en op het altaar staat een schaaltje met helder water naast een kruisbeeld.",
+        "Een lage, brommende stem prevelt iets onverstaanbaars achter een van de twee deuren voor je."
+      ],
+      clueLabel: "Wat je opvalt",
+      clue: "Er ligt een complete cirkel van zout klaar om te gebruiken, en er staat gewijd water binnen handbereik naast een kruisbeeld.",
+      doors: [
+        {
+          icon: "👹",
+          label: "Deur naar de demon",
+          correct: true,
+          result: "Je trekt snel de zoutcirkel om jezelf heen en sprenkelt het water. De demon buldert, maar kan de cirkel niet doorbreken. Na een tijd verdwijnt hij grommend.",
+          fact: "Een cirkel van zout en gewijd water zijn klassieke beschermingsmiddelen tegen demonen in veel volksverhalen — een demon kan de cirkel niet oversteken."
+        },
+        {
+          icon: "🕳️",
+          label: "Deur naar de put",
+          correct: false,
+          result: "Achter de deur is geen vloer, alleen een gat dat oneindig diep lijkt. Je hoort je eigen val nog seconden lang echoën.",
+          fact: null
+        }
+      ]
+    },
+    {
+      title: "De Laatste Twee Deuren",
+      story: [
+        "Je staat voor de laatste twee deuren van het huis. Onder de linkerdeur voel je een koude tochtstroom en hoor je in de verte verkeer en vogels.",
+        "Onder de rechterdeur komt warme lucht vandaan — en de geur van knoflooksoep, die je maar al te goed kent."
+      ],
+      clueLabel: "Wat je opvalt",
+      clue: "Frisse buitenlucht en verre geluiden komen onder de ene deur door. Onder de andere deur ruik je... de keuken waar je begon.",
+      doors: [
+        {
+          icon: "🌤️",
+          label: "Linkerdeur — frisse lucht",
+          correct: true,
+          result: "De deur zwaait open naar een straat vol daglicht. Je bent vrij. Achter je valt de deur van het huis voorgoed in het slot.",
+          fact: "Je ontsnapt! Vier kamers, vier aanwijzingen, vier juiste keuzes."
+        },
+        {
+          icon: "🍲",
+          label: "Rechterdeur — warme lucht",
+          correct: false,
+          result: "Je duwt de deur open en staat weer... in de keuken. De kok kijkt op van zijn pan en glimlacht. 'Alweer terug?'",
+          fact: null
+        }
+      ]
+    }
+  ];
+
+  var idx = 0;
+  var card = document.getElementById("card");
+  var candlesEl = document.getElementById("candles");
+
+  function renderCandles(){
+    candlesEl.innerHTML = "";
+    for (var i = 0; i < rooms.length; i++){
+      var s = document.createElement("span");
+      s.textContent = "🕯";
+      if (i < idx) s.className = "lit";
+      candlesEl.appendChild(s);
+    }
+  }
+
+  function renderRoom(){
+    renderCandles();
+    var room = rooms[idx];
+    var html = "";
+    html += '<div class="roomlabel">Kamer ' + (idx + 1) + ' van ' + rooms.length + '</div>';
+    html += '<h2>' + room.title + '</h2>';
+    html += '<div class="story">';
+    for (var i = 0; i < room.story.length; i++){
+      html += '<p>' + room.story[i] + '</p>';
+    }
+    html += '</div>';
+    html += '<div class="clue"><span class="clue-label">' + room.clueLabel + '</span><p>' + room.clue + '</p></div>';
+    html += '<div class="doors">';
+    for (var d = 0; d < room.doors.length; d++){
+      html += '<button class="door" data-idx="' + d + '"><span class="icon">' + room.doors[d].icon + '</span><span class="label">' + room.doors[d].label + '</span></button>';
+    }
+    html += '</div>';
+    card.className = "card fade";
+    card.innerHTML = html;
+
+    var buttons = card.querySelectorAll(".door");
+    buttons.forEach(function(btn){
+      btn.addEventListener("click", function(){
+        var doorIdx = parseInt(this.getAttribute("data-idx"), 10);
+        chooseDoor(doorIdx);
+      });
+    });
+  }
+
+  function chooseDoor(doorIdx){
+    var room = rooms[idx];
+    var door = room.doors[doorIdx];
+    var html = "";
+    html += '<div class="outcome">';
+    html += '<div class="verdict ' + (door.correct ? "safe" : "dead") + '">' + (door.correct ? "Je overleeft" : "Game over") + '</div>';
+    html += '<p>' + door.result + '</p>';
+    if (door.fact){
+      html += '<div class="fact"><span class="fact-label">Weetje</span><p>' + door.fact + '</p></div>';
+    }
+    html += '<div class="btnrow">';
+    if (door.correct){
+      if (idx === rooms.length - 1){
+        html += '<button class="action" id="restartBtn">Speel opnieuw vanaf het begin</button>';
+      } else {
+        html += '<button class="action" id="nextBtn">Volgende kamer</button>';
+      }
+    } else {
+      html += '<button class="action" id="restartBtn">Probeer opnieuw</button>';
+    }
+    html += '</div>';
+    html += '</div>';
+
+    card.className = "card fade";
+    card.innerHTML = html;
+
+    if (door.correct && idx < rooms.length - 1){
+      document.getElementById("nextBtn").addEventListener("click", function(){
+        idx++;
+        renderRoom();
+      });
+    } else {
+      document.getElementById("restartBtn").addEventListener("click", function(){
+        idx = 0;
+        renderRoom();
+      });
+    }
+
+    if (door.correct) idx = Math.max(idx, idx);
+    renderCandlesAfterChoice(door.correct);
+  }
+
+  function renderCandlesAfterChoice(correct){
+    candlesEl.innerHTML = "";
+    for (var i = 0; i < rooms.length; i++){
+      var s = document.createElement("span");
+      s.textContent = "🕯";
+      var litCount = correct ? idx + 1 : idx;
+      if (i < litCount) s.className = "lit";
+      candlesEl.appendChild(s);
+    }
+  }
+
+  renderRoom();
+})();
+</script>
+
+</body></html>
