@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spelletjesstad</title>
+<style>
+html,body{margin:0;height:100%;background:#0b0709;font-family:system-ui,-apple-system,sans-serif}
+body{display:flex;flex-direction:column}
+.bar{display:flex;align-items:center;gap:14px;padding:0 12px;height:52px;flex:0 0 52px;background:#14101a;border-bottom:2px solid #c1121f}
+.bar a{display:flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;background:#c1121f;color:#fff;font-weight:800;font-size:16px;text-decoration:none}
+.bar a:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
+.bar span{color:#f1ecf4;font-weight:800;font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+iframe{flex:1 1 auto;width:100%;border:0;background:#000}
+</style>
+</head>
+<body>
+<div class="bar"><a id="back" href="./">&larr; Terug</a><span id="title">Laden...</span></div>
+<iframe id="game" title="Spel" allow="fullscreen; autoplay; gamepad; accelerometer; gyroscope" allowfullscreen></iframe>
+<script>
+(function(){
+var games={
+ 'vice-city':['Vice City','misdaad'],
+ 'boevenstad':['Boevenstad','misdaad'],
+ 'pretpaleis':['Het Verlaten Pretpaleis','horror'],
+ 'de-luisteraar':['De Luisteraar','horror'],
+ 'het-spookhuis':['Het Spookhuis','horror']
+};
+var g=new URLSearchParams(location.search).get('g');
+var info=games[g];
+if(!info){location.replace('./');return;}
+document.title=info[0]+' - Spelletjesstad';
+document.getElementById('title').textContent=info[0];
+document.getElementById('back').href='./#'+info[1];
+var f=document.getElementById('game');
+f.src='games/'+g+'/';
+f.addEventListener('load',function(){try{f.contentWindow.focus()}catch(e){}});
+})();
+</script>
+</body>
+</html>
